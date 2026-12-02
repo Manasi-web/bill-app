@@ -1,25 +1,52 @@
 {
   "expo": {
-    "name": "car-rental-invoice",
+    "name": "Siddhi Vinayak Invoice",
     "slug": "car-rental-invoice",
     "version": "1.0.0",
+    "description": "Create, preview, and share car rental invoices for Siddhi Vinayak Tours & Travels. Bills stay on your iPhone with PDF share and JSON backup.",
+    "scheme": "siddhivinayak-invoice",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/app-icon.png",
     "userInterfaceStyle": "light",
+    "primaryColor": "#002F6C",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.siddhivinayak.invoice",
+      "buildNumber": "1",
+      "icon": "./assets/app-icon.png",
+      "usesNonExemptEncryption": false,
+      "infoPlist": {
+        "CFBundleDisplayName": "Siddhi Vinayak Invoice",
+        "LSSupportsOpeningDocumentsInPlace": true,
+        "UIFileSharingEnabled": false
+      }
     },
     "android": {
+      "package": "com.siddhivinayak.invoice",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/adaptive-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-sharing",
+      "expo-asset",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/splash-logo.png",
+          "imageWidth": 300
+        }
+      ],
+      "expo-font",
+      "expo-sqlite"
+    ]
   }
 }
