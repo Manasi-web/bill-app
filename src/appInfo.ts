@@ -10,13 +10,22 @@ export const APP_BUNDLE_ID = 'com.siddhivinayak.invoice';
  */
 export const APP_SUPPORT_EMAIL = '';
 
+/** Shown on PDF invoice header (Instagram follow). */
+export const BUSINESS_INSTAGRAM_HANDLE = '@siddhivinayak_tourstravels_';
+
+/** Mobile number for GPay / PhonePe / Cred on PDF bank details. */
+export const BUSINESS_PAYMENT_PHONE = '7020705066';
+
 /**
- * Host docs/privacy-policy.html on any public HTTPS URL
- * (GitHub Pages, Google Drive public link is weaker — prefer a real page),
- * then paste that URL into App Store Connect → App Privacy.
+ * Public privacy policy (GitHub Pages on Manasi-web/bill-app).
+ * Paste this into App Store Connect → App Privacy / Privacy Policy URL.
+ * If 404: repo Settings → Pages → enable, or make the repo Public (free Pages).
  */
+export const PRIVACY_POLICY_URL =
+  'https://manasi-web.github.io/bill-app/privacy-policy.html';
+
 export const PRIVACY_POLICY_HOSTING_HINT =
-  'Host docs/privacy-policy.html online, then paste the URL into App Store Connect.';
+  'App Store privacy URL: https://manasi-web.github.io/bill-app/privacy-policy.html';
 
 export function getAppVersion(): string {
   return Constants.expoConfig?.version ?? '1.0.0';
