@@ -3,6 +3,14 @@ import {
   formatAmountPlain,
   invoiceBreakdown,
 } from './money';
+import { BUSINESS_INSTAGRAM_HANDLE, BUSINESS_PAYMENT_PHONE } from './appInfo';
+import {
+  CRED_ICON_SVG,
+  GPAY_ICON_SVG,
+  INSTAGRAM_ICON_SVG,
+  PHONEPE_ICON_SVG,
+} from './invoiceIcons';
+import { INVOICE_TERMS } from './invoiceTerms';
 import { resolveTripType } from './trip';
 import type { BusinessProfile, Invoice } from './types';
 
@@ -35,7 +43,7 @@ export function buildInvoiceHtml(
   const bankBranch = business.bankBranch.trim() || 'Sinhgad Road';
   const accountNumber = business.accountNumber.trim() || '916020051951478';
   const ifsc = business.ifsc.trim().toUpperCase() || 'UTIB0000828';
-  const upiId = business.upiId.trim() || 'sagarkashid1987@ibl';
+  const paymentPhone = BUSINESS_PAYMENT_PHONE;
   const payAmountLabel =
     totals.balanceTotal > 0 ? formatAmountPlain(totals.balanceTotal) : formatAmountPlain(0);
 
@@ -98,6 +106,8 @@ export function buildInvoiceHtml(
       </tr>`
       : '';
 
+  const termsListHtml = INVOICE_TERMS.map((line) => `<li>${escapeHtml(line)}</li>`).join('');
+
   return `<!DOCTYPE html>
 <html>
 <head>
@@ -107,11 +117,11 @@ export function buildInvoiceHtml(
     body {
       color: #002f6c;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 9px;
-      line-height: 1.2;
+      font-size: 10.5px;
+      line-height: 1.24;
       background: #ffffff;
     }
-    @page { size: A4 portrait; margin: 6mm; }
+    @page { size: A4 portrait; margin: 7mm; }
     html, body { margin: 0; padding: 0; height: auto; }
     .sheet { position: relative; }
     .watermark {
@@ -124,21 +134,30 @@ export function buildInvoiceHtml(
     .watermark img { width: 70%; max-width: 400px; opacity: 0.07; transform: rotate(-16deg); }
     .content { position: relative; z-index: 1; }
     .banner {
-      height: 5px;
+      height: 6px;
       background: linear-gradient(90deg, #002f6c 0%, #002f6c 55%, #dc9200 55%, #dc9200 100%);
-      margin: 0 0 6px;
+      margin: 0 0 7px;
     }
-    .brand-logo { display: block; height: 26px; width: auto; max-width: 220px; }
-    .biz-title { font-size: 14px; font-weight: 700; color: #002f6c; }
-    .biz-meta { color: #5a6b82; margin-top: 1px; font-size: 8.5px; }
-    .top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 6px; }
-    .bill-box { text-align: right; min-width: 120px; }
-    .bill-box .label { color: #dc9200; font-weight: 700; letter-spacing: 1px; font-size: 8px; }
-    .bill-box .value { font-size: 14px; font-weight: 700; }
+    .brand-logo { display: block; height: 30px; width: auto; max-width: 240px; }
+    .biz-title { font-size: 15px; font-weight: 700; color: #002f6c; }
+    .biz-meta { color: #5a6b82; margin-top: 2px; font-size: 9.5px; line-height: 1.28; }
+    .biz-instagram {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #b87800;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+    .ig-icon { display: block; flex-shrink: 0; }
+    .top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 7px; }
+    .bill-box { text-align: right; min-width: 128px; }
+    .bill-box .label { color: #dc9200; font-weight: 700; letter-spacing: 1px; font-size: 9px; }
+    .bill-box .value { font-size: 16px; font-weight: 700; }
     table { width: 100%; border-collapse: collapse; }
     .grid td, .grid th, .charges td, .charges th, .totals td {
       border: 1px solid #002f6c;
-      padding: 2px 4px;
+      padding: 3px 5px;
       vertical-align: top;
     }
     .head { background: #e8eef7; font-weight: 700; color: #002f6c; }
@@ -149,27 +168,27 @@ export function buildInvoiceHtml(
     .w25 { width: 25%; }
     .w33 { width: 33.33%; }
     .w50 { width: 50%; }
-    .mt { margin-top: 4px; }
+    .mt { margin-top: 5px; }
     .words {
-      margin-top: 4px; border: 1px solid #002f6c; padding: 3px 6px;
+      margin-top: 5px; border: 1px solid #002f6c; padding: 4px 7px;
       font-weight: 600;
     }
     .footer-pay {
-      margin-top: 4px;
+      margin-top: 5px;
       display: flex;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       align-items: stretch;
-      font-size: 8.5px;
+      font-size: 9.5px;
     }
     .pay-block {
       flex: 1;
       border: 1px solid #002f6c;
       border-radius: 6px;
-      padding: 4px 6px;
+      padding: 5px 7px;
       background: #f8fafc;
     }
-    .pay-block .title { color: #b87800; font-weight: 700; letter-spacing: 0.3px; margin-bottom: 2px; }
+    .pay-block .title { color: #b87800; font-weight: 700; letter-spacing: 0.3px; margin-bottom: 3px; font-size: 10px; }
     .pay-grid {
       display: table;
       width: 100%;
@@ -184,6 +203,14 @@ export function buildInvoiceHtml(
       color: #002f6c;
     }
     .pay-grid .label { width: 72px; color: #5a6b82; padding-right: 8px; white-space: nowrap; }
+    .pay-apps {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pay-icon { display: block; flex-shrink: 0; vertical-align: middle; }
+    .pay-phone { font-weight: 700; color: #002f6c; letter-spacing: 0.2px; }
     .upi-wrap {
       display: flex;
       gap: 8px;
@@ -193,42 +220,63 @@ export function buildInvoiceHtml(
       border-top: 1px dashed #d9e2ef;
     }
     .upi-qr {
-      width: 62px; height: 62px; flex-shrink: 0;
+      width: 70px; height: 70px; flex-shrink: 0;
       border: 1px solid #d9e2ef; background: #fff; padding: 2px;
     }
     .upi-qr svg { width: 100%; height: 100%; display: block; }
-    .upi-meta { font-size: 8px; color: #002f6c; line-height: 1.3; }
+    .upi-meta { font-size: 9px; color: #002f6c; line-height: 1.32; }
     .sign-col {
-      width: 140px;
+      width: 148px;
       flex-shrink: 0;
       text-align: center;
       border: 1px solid #002f6c;
       border-radius: 6px;
-      padding: 4px 6px;
+      padding: 5px 7px;
       background: #ffffff;
     }
-    .sign-col .for { color: #002f6c; font-weight: 600; text-align: right; font-size: 8px; }
+    .sign-col .for {
+      color: #002f6c;
+      font-weight: 600;
+      text-align: right;
+      font-size: 9px;
+      margin-bottom: 6px;
+    }
     .sign-space {
-      margin-top: 4px;
-      height: 28px;
-      border-bottom: 1px solid #002f6c;
+      margin-top: 2px;
+      height: 48px;
     }
     .sign-col .line {
-      margin-top: 6px;
-      font-weight: 700;
-      color: #002f6c;
+      margin-top: 4px;
+      font-weight: 600;
+      color: #5a6b82;
       text-align: right;
-      font-size: 10px;
+      font-size: 9px;
     }
     .terms {
-      margin-top: 4px;
+      margin-top: 5px;
       border-top: 1px solid #d9e2ef;
-      padding-top: 3px;
-      font-size: 8px;
+      padding-top: 4px;
       color: #5a6b82;
-      line-height: 1.2;
     }
-    .terms strong { color: #002f6c; }
+    .terms-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #002f6c;
+      margin-bottom: 3px;
+    }
+    .terms-list {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 8.75px;
+      line-height: 1.3;
+      columns: 2;
+      column-gap: 14px;
+    }
+    .terms-list li {
+      margin-bottom: 2px;
+      break-inside: avoid;
+      padding-right: 4px;
+    }
   </style>
 </head>
 <body>
@@ -241,6 +289,7 @@ export function buildInvoiceHtml(
         ${headerLogo}
         <div class="biz-meta">${escapeHtml(business.address)}</div>
         <div class="biz-meta">${escapeHtml(business.phone)}${business.gstin ? ` · GSTIN ${escapeHtml(business.gstin)}` : ''}</div>
+        <div class="biz-meta biz-instagram">${INSTAGRAM_ICON_SVG}<span>${escapeHtml(BUSINESS_INSTAGRAM_HANDLE)}</span></div>
       </div>
       <div class="bill-box">
         <div class="label">BILL NO.</div>
@@ -347,7 +396,7 @@ export function buildInvoiceHtml(
           <div class="row"><div class="label">Bank</div><div class="value">${escapeHtml(bankName)}${bankBranch ? `, ${escapeHtml(bankBranch)}` : ''}</div></div>
           <div class="row"><div class="label">A/c No.</div><div class="value">${escapeHtml(accountNumber)}</div></div>
           <div class="row"><div class="label">IFSC</div><div class="value">${escapeHtml(ifsc)}</div></div>
-          <div class="row"><div class="label">UPI</div><div class="value">${escapeHtml(upiId)}</div></div>
+          <div class="row"><div class="label">Pay on</div><div class="value"><div class="pay-apps">${GPAY_ICON_SVG}${PHONEPE_ICON_SVG}${CRED_ICON_SVG}<span class="pay-phone">${escapeHtml(paymentPhone)}</span></div></div></div>
         </div>
         ${
           logos?.upiQrSvg
@@ -371,7 +420,8 @@ export function buildInvoiceHtml(
     </div>
 
     <div class="terms">
-      <strong>Terms &amp; Conditions:</strong> Terms &amp; conditions are applicable.
+      <div class="terms-title">Terms &amp; Conditions</div>
+      <ol class="terms-list">${termsListHtml}</ol>
     </div>
   </div>
   </div>
